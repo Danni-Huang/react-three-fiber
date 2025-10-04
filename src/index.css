@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; margin: 0; font-family: Inter, Arial, sans-serif; }
+.app { display: flex; height: 100vh; }
+.side { width: 320px; max-width: 40%; min-width: 220px; background: #0f1724; color: #fff; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.canvasWrap { flex: 1; position: relative; overflow: hidden; }
+.header { font-weight: 700; font-size: 18px; }
+.palette { display: flex; gap: 8px; flex-wrap: wrap; }
+.button { background: #111827; border: 1px solid #233044; padding: 8px 10px; border-radius: 8px; cursor: grab; color: #fff; }
+.controls { display: flex; gap: 8px; align-items: center; }
+.info { font-size: 13px; color: #9aa4b2; }
+.uiPanel { position: absolute; right: 12px; top: 12px; background: rgba(255,255,255,0.95); color: #111827; padding: 10px; border-radius: 8px; box-shadow: 0 6px 14px rgba(0,0,0,0.2); width: 220px; max-height: calc(100% - 24px); overflow-y: auto; }
+.uiPanel h4{ margin: 0 0 6px 0; }
+
+@media (max-width: 720px) {
+  .app { flex-direction: column; }
+  .side { position: absolute; top: 12px; left: 12px; right: 12px; width: auto; max-height: none; flex-direction: row; background: rgba(15, 23, 36, 0.8); backdrop-filter: blur(10px); border-radius: 8px; z-index: 10; padding: 8px; gap: 8px; }
+  .canvasWrap { height: 100vh; }
+  .uiPanel { width: calc(100% - 24px); left: 12px; right: 12px; top: auto; bottom: 12px; max-height: 40%; }
+  .side .header, .side .info, .side > div[style*="margin-top: auto"] { display: none; }
+}
